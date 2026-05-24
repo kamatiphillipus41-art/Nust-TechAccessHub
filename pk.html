@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>NUST TechAccess Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   NUST TechAccess Hub v4
+   Aesthetic: Bold African Utility — warm earth
+   tones, sharp orange accents, confident type
+═══════════════════════════════════════════ */
+:root{
+  --navy:#003B5C;--orange:#E8611A;--amber:#F5A623;
+  --chalk:#F5F0E8;--dark:#0D1B2A;--mid:#4A6785;
+  --border:#D4C9B8;--open:#16A34A;--busy:#DC2626;
+  --closed:#64748B;--power:#7C3AED;
+  --shadow:0 2px 16px rgba(13,27,42,.10);
+  --radius:14px;
+  --fh:'Outfit',sans-serif;
+  --fm:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--fh);background:var(--chalk);color:var(--dark);min-height:100vh;max-width:480px;margin:0 auto;overflow-x:hidden}
+
+/* ── ONBOARDING ─────────────────────────── */
+#ob{position:fixed;inset:0;z-index:500;background:linear-gradient(165deg,#003B5C 0%,#001825 60%,#0D1B2A 100%);display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:2rem 1.25rem 3rem}
+.ob-logo{width:72px;height:72px;background:var(--orange);border-radius:18px;display:grid;place-items:center;font-family:var(--fh);font-size:2.6rem;font-weight:900;color:#fff;margin:0 auto 1rem;box-shadow:0 12px 40px rgba(232,97,26,.45),0 0 0 1px rgba(255,255,255,.1)}
+.ob-title{font-family:var(--fh);font-size:1.5rem;font-weight:900;color:#fff;text-align:center;line-height:1.15;letter-spacing:-.02em}
+.ob-sub{font-size:.7rem;color:rgba(255,255,255,.45);text-align:center;margin-top:.4rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* Language toggle on onboarding */
+.lang-toggle{display:flex;gap:.4rem;justify-content:center;margin:.9rem 0 .2rem}
+.lang-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:.22rem .7rem;font-family:var(--fm);font-size:.62rem;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;transition:all .2s}
+.lang-btn.active{background:var(--orange);border-color:var(--orange);color:#fff}
+
+.ob-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:1.1rem;margin-top:1rem;width:100%;max-width:420px}
+.ob-card-title{font-family:var(--fh);font-size:.95rem;font-weight:800;color:#fff;margin-bottom:.75rem}
+.ob-input{width:100%;padding:.65rem .9rem;border:1.5px solid rgba(255,255,255,.12);border-radius:9px;font-family:var(--fh);font-size:.85rem;background:rgba(255,255,255,.06);color:#fff;outline:none;transition:border-color .2s;margin-bottom:.5rem}
+.ob-input::placeholder{color:rgba(255,255,255,.28)}
+.ob-input:focus{border-color:var(--orange);background:rgba(255,255,255,.1)}
+.year-lbl{font-size:.65rem;color:rgba(255,255,255,.5);font-weight:600;margin-bottom:.35rem;letter-spacing:.04em;text-transform:uppercase}
+.year-row{display:flex;gap:.4rem;margin-bottom:.55rem}
+.year-pill{flex:1;padding:.55rem .2rem;border:1.5px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.04);color:rgba(255,255,255,.45);font-family:var(--fh);font-size:.7rem;font-weight:700;text-align:center;cursor:pointer;transition:all .2s}
+.year-pill.sel{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 4px 12px rgba(232,97,26,.3)}
+.consent-box{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:.85rem;margin-bottom:.75rem;font-size:.67rem;color:rgba(255,255,255,.6);line-height:1.75}
+.consent-box strong{color:#fff}
+.cc-row{display:flex;align-items:flex-start;gap:.55rem;margin-top:.6rem}
+.cc-row input[type=checkbox]{width:18px;height:18px;flex-shrink:0;margin-top:.1rem;accent-color:var(--orange);cursor:pointer}
+.cc-row label{font-size:.67rem;color:rgba(255,255,255,.7);line-height:1.5;cursor:pointer}
+.ob-btn{width:100%;padding:.8rem;background:var(--orange);color:#fff;border:none;border-radius:9px;font-family:var(--fh);font-size:1rem;font-weight:800;cursor:pointer;margin-top:.5rem;transition:all .2s;letter-spacing:-.01em}
+.ob-btn:hover:not(:disabled){background:#c94f10;transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,97,26,.4)}
+.ob-btn:disabled{background:rgba(255,255,255,.1);color:rgba(255,255,255,.3);cursor:not-allowed}
+.ob-err{font-size:.65rem;color:#f87171;text-align:center;min-height:.85rem;margin-top:.3rem}
+
+/* ── TOPBAR ─────────────────────────────── */
+.topbar{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.tl{display:flex;align-items:center;gap:.6rem}
+.lm{width:36px;height:36px;background:var(--orange);border-radius:9px;display:grid;place-items:center;font-family:var(--fh);font-size:1.3rem;font-weight:900;color:#fff;flex-shrink:0}
+.lt{font-family:var(--fh);font-size:.92rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.ls{font-size:.58rem;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase}
+.tr{display:flex;align-items:center;gap:.4rem}
+.badge{font-size:.52rem;font-weight:700;padding:.17rem .45rem;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+.bon{background:rgba(22,163,74,.2);color:#4ade80}
+.bof{background:rgba(220,38,38,.2);color:#f87171}
+.bic{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:7px;color:#fff;cursor:pointer;display:flex;align-items:center;gap:.25rem;padding:.28rem .5rem;font-size:.58rem;font-family:var(--fm);transition:background .2s}
+.bic:hover{background:rgba(255,255,255,.18)}
+
+/* ── WELCOME STRIP ──────────────────────── */
+.ws{background:linear-gradient(90deg,#003B5C,#00527a);color:#fff;padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem;border-bottom:2px solid var(--orange)}
+.wa{width:32px;height:32px;background:var(--orange);border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:900;font-size:.95rem;flex-shrink:0}
+.wt{font-size:.67rem;line-height:1.45}
+.wt strong{font-size:.75rem;display:block;font-weight:800}
+.wb{margin-left:auto;background:rgba(255,255,255,.1);border-radius:6px;padding:.2rem .5rem;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;flex-shrink:0;font-family:var(--fm)}
+
+/* ── DATA SAVER BANNER ──────────────────── */
+.dsb{background:var(--amber);color:var(--dark);font-size:.72rem;font-weight:700;padding:.45rem 1rem;text-align:center}
+.lbtn{background:none;border:none;text-decoration:underline;cursor:pointer;font-family:var(--fh);font-weight:700;font-size:inherit;color:inherit}
+
+/* ── LANGUAGE BAR ───────────────────────── */
+.lang-bar{background:var(--dark);display:flex;align-items:center;padding:.3rem 1rem;gap:.4rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.lang-bar span{font-size:.58rem;color:rgba(255,255,255,.4);font-family:var(--fm);margin-right:.2rem}
+.lbarpill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:.15rem .55rem;font-family:var(--fm);font-size:.58rem;color:rgba(255,255,255,.45);cursor:pointer;transition:all .2s}
+.lbarpill.active{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* ── TABS ───────────────────────────────── */
+.tnav{display:flex;background:var(--dark);border-bottom:2px solid var(--orange);overflow-x:auto;scrollbar-width:none}
+.tnav::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:.65rem .55rem;background:none;border:none;color:rgba(255,255,255,.38);font-family:var(--fh);font-size:.6rem;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:color .2s,background .2s;text-transform:uppercase;white-space:nowrap}
+.tab.active{color:var(--orange);background:rgba(232,97,26,.08);border-bottom:2px solid var(--orange);margin-bottom:-2px}
+
+/* ── MAIN ───────────────────────────────── */
+.mc{padding:1rem}
+.tp{display:none}.tp.active{display:block}
+.sh{margin-bottom:1rem}
+.stitle{font-family:var(--fh);font-size:1.18rem;font-weight:900;color:var(--navy);line-height:1.2;letter-spacing:-.02em}
+.ssub{font-size:.68rem;color:var(--mid);margin-top:.15rem}
+
+/* ── SEARCH ─────────────────────────────── */
+.sw{position:relative;margin-bottom:.75rem}
+.sinput{width:100%;padding:.65rem 1rem .65rem 2.4rem;border:2px solid var(--border);border-radius:var(--radius);font-family:var(--fh);font-size:.82rem;background:#fff;color:var(--dark);outline:none;transition:border-color .2s}
+.sinput:focus{border-color:var(--navy)}
+.sico{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--mid);pointer-events:none}
+
+/* ── CHIPS ──────────────────────────────── */
+.cr{display:flex;gap:.38rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{background:#fff;border:1.5px solid var(--border);border-radius:99px;padding:.22rem .72rem;font-family:var(--fh);font-size:.62rem;font-weight:700;color:var(--mid);cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.03em}
+.chip.ca,.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ── LAB CARDS ──────────────────────────── */
+.ll{display:flex;flex-direction:column;gap:.8rem}
+.lcard{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.lcard:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,27,42,.14)}
+.lcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:var(--radius) 0 0 var(--radius)}
+.lcard.sopen::before{background:var(--open)}.lcard.sbusy::before{background:var(--busy)}.lcard.sclosed::before{background:var(--closed)}
+.lcard.spwr::before{background:var(--power)}
+.lh{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.lname{font-family:var(--fh);font-size:.95rem;font-weight:800;color:var(--navy);flex:1;line-height:1.25}
+.spill{font-size:.56rem;font-weight:700;padding:.18rem .52rem;border-radius:99px;text-transform:uppercase;letter-spacing:.04em;flex-shrink:0;font-family:var(--fm)}
+.spill.open{background:#DCFCE7;color:var(--open)}.spill.busy{background:#FEE2E2;color:var(--busy)}.spill.closed{background:#F1F5F9;color:var(--closed)}
+.spill.power{background:#EDE9FE;color:var(--power)}
+.lmeta{margin-top:.45rem;display:flex;gap:.55rem;flex-wrap:wrap}
+.lmeta span{font-size:.65rem;color:var(--mid);font-family:var(--fm)}
+.lmeta strong{color:var(--dark)}
+.lbar{margin-top:.6rem}
+.lbarl{font-size:.6rem;color:var(--mid);margin-bottom:.2rem;font-family:var(--fm)}
+.lbarg{height:5px;background:var(--border);border-radius:99px;overflow:hidden}
+.lbarf{height:100%;border-radius:99px;transition:width .5s ease}
+.fo{background:var(--open)}.fb{background:var(--busy)}.fc{background:var(--closed)}
+.lnote{font-size:.63rem;color:var(--mid);margin-top:.45rem;line-height:1.5}
+.lcard-btns{display:flex;gap:.4rem;margin-top:.65rem;flex-wrap:wrap}
+.lcbtn{font-size:.62rem;font-family:var(--fh);font-weight:700;padding:.3rem .7rem;border-radius:7px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.25rem}
+.lcbtn-map{background:var(--navy);color:#fff}.lcbtn-map:hover{background:#005580}
+.lcbtn-queue{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}.lcbtn-queue:hover{background:#FDE68A}
+.lcbtn-queued{background:#DCFCE7;color:var(--open);border:1px solid #BBF7D0}
+
+/* ── QUEUE BADGE ────────────────────────── */
+.queue-badge{display:inline-flex;align-items:center;gap:.25rem;background:#EDE9FE;color:var(--power);border-radius:99px;padding:.15rem .5rem;font-size:.58rem;font-weight:700;font-family:var(--fm);margin-left:auto}
+
+/* ── MAP ────────────────────────────────── */
+.mapc{background:#fff;border:2px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:1rem}
+.maph{background:var(--navy);color:#fff;padding:.75rem 1rem}
+.mapht{font-family:var(--fh);font-size:.92rem;font-weight:800}
+.maphs{font-size:.6rem;color:rgba(255,255,255,.5);margin-top:.1rem}
+.mapsvg{background:#d4e6c3}
+.mapsvg svg{width:100%;height:auto;display:block}
+.mapleg{padding:.65rem 1rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:.55rem}
+.mli{display:flex;align-items:center;gap:.3rem;font-size:.6rem;color:var(--mid);font-family:var(--fm)}
+.mld{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.mapib{padding:.75rem 1rem;border-top:2px solid var(--orange);background:var(--chalk)}
+.mapin{font-family:var(--fh);font-size:.92rem;font-weight:800;color:var(--navy)}
+.mapim{font-size:.63rem;color:var(--mid);margin-top:.2rem;line-height:1.65;font-family:var(--fm)}
+.mapis{display:inline-block;font-size:.56rem;font-weight:700;padding:.13rem .45rem;border-radius:99px;text-transform:uppercase;margin-top:.3rem;font-family:var(--fm)}
+
+/* ── POWER OUTAGE ───────────────────────── */
+.power-card{background:#fff;border:2px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:1rem}
+.power-header{background:var(--power);color:#fff;padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem}
+.power-header-title{font-family:var(--fh);font-size:.92rem;font-weight:800}
+.power-header-sub{font-size:.6rem;color:rgba(255,255,255,.65);margin-top:.1rem}
+.power-list{padding:.75rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+.power-row{display:flex;align-items:center;gap:.75rem;padding:.6rem .8rem;border-radius:9px;border:1.5px solid var(--border)}
+.power-row.has-power{background:#EDE9FE;border-color:#C4B5FD}
+.power-row.no-power{background:#F1F5F9;border-color:var(--border)}
+.power-ico{font-size:1.3rem;flex-shrink:0}
+.power-name{font-family:var(--fh);font-size:.85rem;font-weight:800;color:var(--navy)}
+.power-tag{font-size:.57rem;font-weight:700;padding:.12rem .45rem;border-radius:99px;font-family:var(--fm);text-transform:uppercase;letter-spacing:.04em}
+.power-tag.ups{background:#EDE9FE;color:var(--power)}
+.power-tag.gen{background:#DCFCE7;color:var(--open)}
+.power-tag.none{background:#F1F5F9;color:var(--closed)}
+.power-note{font-size:.62rem;color:var(--mid);margin-top:.25rem}
+.power-schedule{background:var(--chalk);border:1.5px solid var(--border);border-radius:9px;padding:.65rem .85rem;margin:0 1rem 1rem}
+.power-sched-title{font-family:var(--fh);font-size:.8rem;font-weight:800;color:var(--navy);margin-bottom:.4rem}
+.sched-row{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;border-bottom:1px solid var(--border);font-size:.65rem}
+.sched-row:last-child{border-bottom:none}
+.sched-day{font-weight:700;color:var(--dark)}
+.sched-time{font-family:var(--fm);color:var(--mid);font-size:.6rem}
+.sched-stage{font-size:.55rem;font-weight:700;padding:.1rem .38rem;border-radius:99px}
+.sched-stage.s2{background:#FEF3C7;color:#92400E}
+.sched-stage.s3{background:#FEE2E2;color:var(--busy)}
+.sched-stage.none{background:#DCFCE7;color:var(--open)}
+
+/* ── STUDY GROUP ────────────────────────── */
+.sg-card{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);margin-bottom:.8rem}
+.sg-form-title{font-family:var(--fh);font-size:.92rem;font-weight:800;color:var(--navy);margin-bottom:.7rem}
+.sg-input{width:100%;padding:.58rem .85rem;border:1.5px solid var(--border);border-radius:9px;font-family:var(--fh);font-size:.8rem;background:var(--chalk);color:var(--dark);outline:none;transition:border-color .2s;margin-bottom:.45rem}
+.sg-input:focus{border-color:var(--navy);background:#fff}
+.sg-list{display:flex;flex-direction:column;gap:.6rem}
+.sg-item{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem;box-shadow:var(--shadow)}
+.sg-avatar{width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-family:var(--fh);font-weight:900;font-size:.95rem;color:#fff;flex-shrink:0}
+.sg-name{font-family:var(--fh);font-size:.85rem;font-weight:800;color:var(--navy)}
+.sg-meta{font-size:.62rem;color:var(--mid);margin-top:.15rem;font-family:var(--fm)}
+.sg-subjtag{display:inline-block;background:var(--amber);color:var(--dark);font-size:.55rem;font-weight:700;padding:.1rem .4rem;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;margin-left:.35rem}
+.sg-leave{margin-left:auto;background:#FEE2E2;color:var(--busy);border:none;border-radius:7px;padding:.28rem .6rem;font-size:.6rem;font-family:var(--fh);font-weight:700;cursor:pointer;transition:background .2s;flex-shrink:0}
+.sg-leave:hover{background:#FECACA}
+.sg-join{background:var(--navy);color:#fff;border:none;border-radius:7px;padding:.28rem .6rem;font-size:.6rem;font-family:var(--fh);font-weight:700;cursor:pointer;transition:background .2s;flex-shrink:0}
+.sg-join:hover{background:#005580}
+.sg-empty{text-align:center;color:var(--mid);font-size:.78rem;padding:1.5rem 0;line-height:1.9}
+
+/* ── DATA COST CALCULATOR ───────────────── */
+.calc-card{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);margin-bottom:.8rem}
+.calc-title{font-family:var(--fh);font-size:.92rem;font-weight:800;color:var(--navy);margin-bottom:.75rem}
+.calc-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;flex-wrap:wrap}
+.calc-label{font-size:.72rem;font-weight:700;color:var(--dark);min-width:80px}
+.calc-input{flex:1;min-width:80px;padding:.5rem .75rem;border:1.5px solid var(--border);border-radius:8px;font-family:var(--fm);font-size:.82rem;background:var(--chalk);color:var(--dark);outline:none;transition:border-color .2s}
+.calc-input:focus{border-color:var(--navy);background:#fff}
+.calc-select{flex:1;min-width:80px;padding:.5rem .75rem;border:1.5px solid var(--border);border-radius:8px;font-family:var(--fh);font-size:.78rem;background:var(--chalk);color:var(--dark);outline:none;cursor:pointer}
+.calc-btn{width:100%;background:var(--orange);color:#fff;border:none;border-radius:9px;padding:.65rem;font-family:var(--fh);font-size:.88rem;font-weight:800;cursor:pointer;transition:all .2s;margin-top:.25rem}
+.calc-btn:hover{background:#c94f10;transform:translateY(-1px)}
+.calc-results{margin-top:.85rem;display:flex;flex-direction:column;gap:.45rem}
+.calc-result-row{display:flex;align-items:center;justify-content:space-between;padding:.55rem .75rem;background:var(--chalk);border-radius:9px;border:1.5px solid var(--border)}
+.calc-result-label{font-size:.72rem;color:var(--dark)}
+.calc-result-value{font-family:var(--fm);font-size:.75rem;font-weight:700;color:var(--navy)}
+.calc-result-bar{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:.3rem}
+.calc-result-fill{height:100%;background:var(--orange);border-radius:99px;transition:width .5s}
+
+/* ── STORAGE BAR ────────────────────────── */
+.sbar{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.75rem}
+.sbari{flex:1}
+.sbarl{font-size:.65rem;font-weight:700;color:var(--navy);margin-bottom:.25rem}
+.sbarg{height:5px;background:var(--border);border-radius:99px;overflow:hidden}
+.sbarf{height:100%;border-radius:99px;background:var(--orange);transition:width .5s}
+.sbars{font-size:.58rem;color:var(--mid);margin-top:.25rem;font-family:var(--fm)}
+
+/* ── DROP ZONE ──────────────────────────── */
+.dzone{border:2.5px dashed var(--border);border-radius:var(--radius);background:#fff;padding:1.4rem 1rem;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;margin-bottom:1rem;position:relative}
+.dzone:hover,.dzone.dzo{border-color:var(--orange);background:rgba(232,97,26,.03)}
+.dzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dzi{font-size:2rem;margin-bottom:.4rem}
+.dzt{font-family:var(--fh);font-size:.95rem;font-weight:800;color:var(--navy)}
+.dzs{font-size:.67rem;color:var(--mid);margin-top:.2rem}
+.dztypes{font-size:.58rem;color:var(--mid);margin-top:.4rem;background:var(--chalk);border:1px solid var(--border);padding:.22rem .6rem;border-radius:6px;display:inline-block;font-family:var(--fm)}
+
+/* ── UPLOAD FORM ────────────────────────── */
+.uf{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.uft{font-family:var(--fh);font-size:.9rem;font-weight:800;color:var(--navy);margin-bottom:.7rem}
+.fr{display:flex;flex-direction:column;gap:.5rem}
+.finput{width:100%;padding:.6rem .85rem;border:1.5px solid var(--border);border-radius:9px;font-family:var(--fh);font-size:.8rem;background:var(--chalk);color:var(--dark);outline:none;transition:border-color .2s}
+.finput:focus{border-color:var(--navy);background:#fff}
+.fprev{background:var(--chalk);border:1.5px solid var(--border);border-radius:9px;padding:.6rem .85rem;display:flex;align-items:center;gap:.7rem;margin-bottom:.3rem}
+.fpico{font-size:1.4rem;flex-shrink:0}
+.fpinf{flex:1;min-width:0}
+.fpname{font-size:.73rem;font-weight:700;color:var(--dark);word-break:break-all;line-height:1.3}
+.fpsize{font-size:.58rem;color:var(--mid);margin-top:.08rem;font-family:var(--fm)}
+.fprem{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--busy);font-size:1.1rem;flex-shrink:0;padding:.18rem .28rem;border-radius:4px}
+.pw{display:none;margin:.25rem 0}
+.pw.vis{display:block}
+.pwb{height:7px;background:var(--border);border-radius:99px;overflow:hidden}
+.pwf{height:100%;background:var(--orange);border-radius:99px;width:0%;transition:width .15s}
+.pwl{font-size:.62rem;color:var(--mid);margin-top:.3rem;text-align:center;font-family:var(--fm)}
+
+/* ── BUTTONS ────────────────────────────── */
+.btnp{background:var(--orange);color:#fff;border:none;padding:.7rem 1rem;border-radius:9px;font-family:var(--fh);font-size:.9rem;font-weight:800;cursor:pointer;width:100%;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.btnp:hover:not(:disabled){background:#c94f10;transform:translateY(-1px)}
+.btnp:disabled{background:var(--border);color:var(--mid);cursor:not-allowed}
+.btns{padding:.33rem .72rem;font-size:.63rem;font-family:var(--fh);font-weight:700;border-radius:7px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.22rem}
+.btnd{background:var(--navy);color:#fff}.btnd:hover{background:#005580}
+.btnpf{background:#EDE9FE;color:#5B21B6}.btnpf:hover{background:#DDD6FE}
+.btndel{background:#FEE2E2;color:var(--busy)}.btndel:hover{background:#FECACA}
+
+/* ── SHARE CARDS ────────────────────────── */
+.sharelist{display:flex;flex-direction:column;gap:.75rem}
+.sharecard{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:var(--shadow)}
+.sct{display:flex;align-items:flex-start;gap:.75rem}
+.sfico{width:42px;height:42px;border-radius:9px;display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
+.ipdf{background:#FEE2E2}.ippt{background:#FEF3C7}.ivid{background:#EDE9FE}.idoc{background:#DBEAFE}.iimg{background:#D1FAE5}.ioth{background:#F1F5F9}
+.sfinfo{flex:1;min-width:0}
+.sfname{font-family:var(--fh);font-size:.85rem;font-weight:800;color:var(--navy);word-break:break-word;line-height:1.3}
+.sftags{display:flex;gap:.32rem;flex-wrap:wrap;margin-top:.28rem;align-items:center}
+.tag{font-size:.52rem;font-weight:700;padding:.1rem .38rem;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;font-family:var(--fm)}
+.tagtype{background:var(--amber);color:var(--dark)}.tagsz{background:var(--chalk);color:var(--mid);border:1px solid var(--border)}
+.sfup{font-size:.6rem;color:var(--mid);margin-top:.22rem;line-height:1.5;font-family:var(--fm)}
+.sfact{display:flex;gap:.38rem;margin-top:.65rem;flex-wrap:wrap}
+.sempty{text-align:center;color:var(--mid);font-size:.78rem;padding:1.8rem 0;line-height:2}
+.semptyi{font-size:2.2rem;display:block;margin-bottom:.4rem}
+
+/* ── ABOUT ──────────────────────────────── */
+.abtcard{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow);text-align:center}
+.abtlogo{width:60px;height:60px;background:var(--navy);border-radius:14px;margin:0 auto .75rem;display:grid;place-items:center;font-family:var(--fh);font-size:2rem;font-weight:900;color:#fff}
+.abtn{font-family:var(--fh);font-size:1.08rem;font-weight:900;color:var(--navy)}
+.abtd{font-size:.72rem;color:var(--mid);margin-top:.45rem;line-height:1.65}
+.divdr{border:none;border-top:2px dashed var(--border);margin:1rem 0}
+.flist{list-style:none;text-align:left;display:flex;flex-direction:column;gap:.8rem}
+.flist li{display:flex;gap:.65rem;align-items:flex-start}
+.flic{font-size:1.1rem;flex-shrink:0}
+.flist strong{font-size:.8rem;color:var(--dark);display:block;font-weight:800}
+.flist small{font-size:.64rem;color:var(--mid);line-height:1.5}
+.abtf{font-size:.6rem;color:var(--mid);line-height:1.85;font-family:var(--fm)}
+
+/* ── MODAL ──────────────────────────────── */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+.modalclose{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:1.2rem;width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.modalclose:hover{background:rgba(255,255,255,.25)}
+.modalinner{max-width:440px;width:100%;max-height:82vh;overflow:auto;background:#fff;border-radius:var(--radius);padding:1rem}
+.modaltitle{font-family:var(--fh);font-size:.9rem;font-weight:800;color:var(--navy);margin-bottom:.75rem;word-break:break-word}
+.modalinner iframe,.modalinner video,.modalinner img{width:100%;border-radius:9px;max-height:60vh;object-fit:contain}
+
+/* ── TOAST ──────────────────────────────── */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:.55rem 1.2rem;border-radius:99px;font-size:.72rem;font-weight:700;box-shadow:0 4px 24px rgba(0,0,0,.35);z-index:999;white-space:nowrap;opacity:1;transition:opacity .3s;pointer-events:none;font-family:var(--fm)}
+.toast.fade{opacity:0}
+
+/* ── NOTIFICATION BANNER ────────────────── */
+.notif-banner{background:linear-gradient(90deg,var(--power),#6D28D9);color:#fff;padding:.55rem 1rem;display:flex;align-items:center;gap:.6rem;animation:slidein .35s ease}
+@keyframes slidein{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.notif-banner span{font-size:.72rem;font-weight:700;flex:1}
+.notif-close{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:99px;padding:.15rem .55rem;font-size:.62rem;cursor:pointer;font-weight:700;flex-shrink:0}
+
+.hidden{display:none!important}
+.mt1{margin-top:1rem}
+
+/* ── DATA SAVER ─────────────────────────── */
+body.ds .topbar{background:#000;box-shadow:none}
+body.ds .lm{background:none;border:1px solid #fff;font-size:1rem}
+body.ds .tnav,.body.ds .lang-bar{background:#111;border-bottom-color:#fff}
+body.ds .tab.active{color:#fff;background:none;border-bottom-color:#fff}
+body.ds{background:#fff}
+body.ds .lcard,body.ds .uf,body.ds .sharecard,body.ds .abtcard,body.ds .sbar,body.ds .dzone,body.ds .mapc,body.ds .sg-card,body.ds .calc-card,body.ds .power-card{background:#fff;border:1px solid #000;border-radius:0;box-shadow:none}
+body.ds .lcard::before,body.ds .lbar,body.ds .abtlogo,body.ds .sfico,body.ds .mapsvg,body.ds .calc-result-bar,body.ds .sg-avatar{display:none}
+body.ds .ws{background:#000}
+body.ds .lang-bar{background:#111}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     ONBOARDING
+══════════════════════════════════ -->
+<div id="ob">
+  <div style="width:100%;max-width:420px">
+    <div style="text-align:center;margin-bottom:.6rem">
+      <div class="ob-logo">N</div>
+      <div class="ob-title" id="ob-title-txt">NUST TechAccess Hub</div>
+      <div class="ob-sub" id="ob-sub-txt">Namibia University of Science &amp; Technology</div>
+    </div>
+
+    <!-- Language selector on onboarding -->
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en',this)">English</button>
+      <button class="lang-btn" onclick="setLang('af',this)">Afrikaans</button>
+      
+    </div>
+
+    <div class="ob-card">
+      <div class="ob-card-title" id="obc1">👤 Create Your Student Profile</div>
+      <input id="obN" class="ob-input" type="text" oninput="vob()" />
+      <input id="obS" class="ob-input" type="text" oninput="vob()" />
+      <input id="obF" class="ob-input" type="text" oninput="vob()" />
+      <div class="year-lbl" id="ob-yr-lbl">Year of Study</div>
+      <div class="year-row">
+        <div class="year-pill" onclick="sy(1,this)" id="yr1">1st</div>
+        <div class="year-pill" onclick="sy(2,this)" id="yr2">2nd</div>
+        <div class="year-pill" onclick="sy(3,this)" id="yr3">3rd</div>
+        <div class="year-pill" onclick="sy(4,this)" id="yr4">4th+</div>
+      </div>
+    </div>
+
+    <div class="ob-card" style="margin-top:.75rem">
+      <div class="ob-card-title" id="obc2">📋 Consent &amp; Terms of Use</div>
+      <div class="consent-box" id="consent-text">
+        <strong id="ct-what">What this app collects:</strong><br/>
+        <span id="ct-body">Your name, student number, faculty and year of study are stored locally to demonstrate a student registration and consent system for our IT research prototype. No data is sent to any external server. Your information will not be shared with third parties. By registering you agree that your anonymised participation may be referenced in our NUST IT project presentation.</span>
+        <div class="cc-row">
+          <input type="checkbox" id="cc" onchange="vob()"/>
+          <label for="cc" id="cc-lbl">I have read and understood the above. I voluntarily consent to participate and confirm my information is accurate.</label>
+        </div>
+      </div>
+      <div class="ob-err" id="oberr"></div>
+      <button class="ob-btn" id="obbtn" onclick="sob()" disabled>✅ Register &amp; Enter App</button>
+    </div>
+    <p style="text-align:center;font-size:.6rem;color:rgba(255,255,255,.28);margin-top:1rem" id="ob-return-txt">Already registered? Your profile loads automatically.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MAIN APP
+══════════════════════════════════ -->
+<div id="app" class="hidden">
+
+  <div id="notifBanner" class="notif-banner hidden">
+    <span id="notifText">🔔 A seat opened up!</span>
+    <button class="notif-close" onclick="closeNotif()">Dismiss</button>
+  </div>
+
+  <header class="topbar">
+    <div class="tl">
+      <span class="lm">N</span>
+      <div><p class="lt">TechAccess Hub</p><p class="ls">NUST · Windhoek</p></div>
+    </div>
+    <div class="tr">
+      <span id="obadge" class="badge bof hidden">● OFFLINE</span>
+      <span id="onbadge" class="badge bon">● ONLINE</span>
+      <button class="bic" onclick="tds()">⚡ Data</button>
+    </div>
+  </header>
+
+  <div class="ws">
+    <div class="wa" id="wava">?</div>
+    <div class="wt"><strong id="wname">Student</strong><span id="wsub">Loading…</span></div>
+    <div class="wb" id="wyr">—</div>
+  </div>
+
+  <div id="dsb" class="dsb hidden">⚡ Data Saver ON — Minimal view. <button onclick="tds()" class="lbtn">Turn off</button></div>
+
+  <!-- Language bar -->
+  <div class="lang-bar">
+    <span>🌍</span>
+    <button class="lbarpill active" onclick="setLang('en',this)">EN</button>
+    <button class="lbarpill" onclick="setLang('af',this)">AF</button>
+    
+  </div>
+
+  <nav class="tnav">
+    <button class="tab active" onclick="st('labs',this)" id="tab-labs-btn">🖥 Labs</button>
+    <button class="tab" onclick="st('map',this)" id="tab-map-btn">🗺 Map</button>
+    <button class="tab" onclick="st('power',this)" id="tab-power-btn">⚡ Power</button>
+    <button class="tab" onclick="st('study',this)" id="tab-study-btn">👥 Study</button>
+    <button class="tab" onclick="st('calc',this)" id="tab-calc-btn">📊 Data $</button>
+    <button class="tab" onclick="st('share',this)" id="tab-share-btn">📂 Share</button>
+    <button class="tab" onclick="st('about',this)" id="tab-about-btn">ℹ About</button>
+  </nav>
+
+  <main class="mc">
+
+    <!-- ── LABS ── -->
+    <section id="tab-labs" class="tp active">
+      <div class="sh">
+        <h2 class="stitle" id="labs-title">Campus Computer Labs</h2>
+        <p class="ssub" id="labs-sub">Live status · Tap a lab to view on map or join queue</p>
+      </div>
+      <div class="sw">
+        <input type="search" id="lsearch" oninput="rl()" class="sinput" placeholder="Search labs…"/>
+        <svg class="sico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="cr">
+        <button class="chip ca" onclick="fs('all',this)" id="chip-all">All</button>
+        <button class="chip" onclick="fs('open',this)" id="chip-open">Open</button>
+        <button class="chip" onclick="fs('busy',this)" id="chip-busy">Busy</button>
+        <button class="chip" onclick="fs('closed',this)" id="chip-closed">Closed</button>
+      </div>
+      <div id="ll" class="ll"></div>
+    </section>
+
+    <!-- ── MAP ── -->
+    <section id="tab-map" class="tp hidden">
+      <div class="sh">
+        <h2 class="stitle" id="map-title">Campus Map 🗺</h2>
+        <p class="ssub" id="map-sub">Tap a numbered marker to see lab details</p>
+      </div>
+      <div class="mapc">
+        <div class="maph"><div class="mapht" id="map-card-title">NUST Campus — Windhoek</div><div class="maphs">13 Jackson Kaujeua Street · Computer labs highlighted</div></div>
+        <div class="mapsvg">
+          <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="320" fill="#d4e6c3"/>
+            <rect x="0" y="140" width="400" height="18" fill="#b0bec5" opacity=".7"/>
+            <rect x="180" y="0" width="18" height="320" fill="#b0bec5" opacity=".7"/>
+            <rect x="0" y="260" width="400" height="14" fill="#b0bec5" opacity=".6"/>
+            <text x="200" y="136" font-size="7" fill="#546e7a" text-anchor="middle" font-family="sans-serif">Jackson Kaujeua St</text>
+            <text x="10" y="272" font-size="6" fill="#546e7a" font-family="sans-serif">Howard St</text>
+            <circle cx="80" cy="80" r="20" fill="#81c784" opacity=".5"/>
+            <circle cx="320" cy="80" r="17" fill="#81c784" opacity=".5"/>
+            <circle cx="80" cy="225" r="15" fill="#81c784" opacity=".4"/>
+            <circle cx="340" cy="225" r="18" fill="#81c784" opacity=".4"/>
+            <rect x="20" y="20" width="110" height="68" rx="5" fill="#90a4ae" stroke="#607d8b" stroke-width="1.5"/>
+            <text x="75" y="49" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">BLOCK A</text>
+            <text x="75" y="62" font-size="7" fill="#eceff1" text-anchor="middle" font-family="sans-serif">Engineering</text>
+            <text x="75" y="73" font-size="6" fill="#cfd8dc" text-anchor="middle" font-family="sans-serif">Computing Lab</text>
+            <rect x="210" y="20" width="120" height="73" rx="5" fill="#1565c0" stroke="#0d47a1" stroke-width="1.5"/>
+            <text x="270" y="49" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">BLOCK C</text>
+            <text x="270" y="62" font-size="7" fill="#bbdefb" text-anchor="middle" font-family="sans-serif">Main IT Lab</text>
+            <text x="270" y="73" font-size="6" fill="#90caf9" text-anchor="middle" font-family="sans-serif">Ground Floor</text>
+            <rect x="20" y="168" width="130" height="58" rx="5" fill="#6a1b9a" stroke="#4a148c" stroke-width="1.5"/>
+            <text x="85" y="193" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">LIBRARY</text>
+            <text x="85" y="206" font-size="7" fill="#e1bee7" text-anchor="middle" font-family="sans-serif">Digital Centre</text>
+            <text x="85" y="217" font-size="6" fill="#ce93d8" text-anchor="middle" font-family="sans-serif">1st Floor</text>
+            <rect x="250" y="168" width="110" height="58" rx="5" fill="#e65100" stroke="#bf360c" stroke-width="1.5"/>
+            <text x="305" y="193" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">BLOCK D</text>
+            <text x="305" y="206" font-size="7" fill="#ffe0b2" text-anchor="middle" font-family="sans-serif">Business Lab</text>
+            <text x="305" y="217" font-size="6" fill="#ffcc80" text-anchor="middle" font-family="sans-serif">Room 201</text>
+            <rect x="130" y="278" width="130" height="34" rx="5" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.5"/>
+            <text x="195" y="293" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">STUDENT CENTRE</text>
+            <text x="195" y="305" font-size="6" fill="#c8e6c9" text-anchor="middle" font-family="sans-serif">Open Lab · Ground Floor</text>
+            <g transform="translate(368,18)"><circle r="13" fill="rgba(255,255,255,.75)" stroke="#90a4ae" stroke-width="1"/><text y="4" font-size="9" font-weight="bold" fill="#1565c0" text-anchor="middle" font-family="sans-serif">N</text></g>
+            <g id="mk1" style="cursor:pointer" onclick="sml(1)"><circle cx="270" cy="96" r="11" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="270" y="100" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">1</text></g>
+            <g id="mk2" style="cursor:pointer" onclick="sml(2)"><circle cx="75" cy="93" r="11" fill="#DC2626" stroke="#fff" stroke-width="2.5"/><text x="75" y="97" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">2</text></g>
+            <g id="mk3" style="cursor:pointer" onclick="sml(3)"><circle cx="85" cy="197" r="11" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="85" y="201" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">3</text></g>
+            <g id="mk4" style="cursor:pointer" onclick="sml(4)"><circle cx="305" cy="197" r="11" fill="#64748B" stroke="#fff" stroke-width="2.5"/><text x="305" y="201" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">4</text></g>
+            <g id="mk5" style="cursor:pointer" onclick="sml(5)"><circle cx="195" cy="290" r="11" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="195" y="294" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">5</text></g>
+          </svg>
+        </div>
+        <div class="mapib" id="mib"><div class="mapin" id="map-tap-txt">👆 Tap a marker to see lab info</div><div class="mapim" id="map-tap-sub">Select any numbered pin on the map above</div></div>
+        <div class="mapleg">
+          <div class="mli"><div class="mld" style="background:#16A34A"></div><span id="leg-open">Open</span></div>
+          <div class="mli"><div class="mld" style="background:#DC2626"></div><span id="leg-busy">Busy</span></div>
+          <div class="mli"><div class="mld" style="background:#64748B"></div><span id="leg-closed">Closed</span></div>
+          <div class="mli"><div class="mld" style="background:#7C3AED"></div><span id="leg-power">Backup Power</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── POWER OUTAGE ── -->
+    <section id="tab-power" class="tp hidden">
+      <div class="sh">
+        <h2 class="stitle" id="power-title">⚡ Power Outage Guide</h2>
+        <p class="ssub" id="power-sub">Which labs have backup power during loadshedding</p>
+      </div>
+      <div class="power-card">
+        <div class="power-header">
+          <div>
+            <div class="power-header-title" id="power-card-title">🔋 Loadshedding / Power Cut Status</div>
+            <div class="power-header-sub" id="power-card-sub">Labs with UPS or generator backup highlighted</div>
+          </div>
+        </div>
+        <div class="power-list" id="powerList"></div>
+      </div>
+      <div class="power-schedule">
+        <div class="power-sched-title" id="sched-title">📅 This Week's Load Schedule</div>
+        <div id="schedList"></div>
+      </div>
+    </section>
+
+    <!-- ── STUDY GROUP ── -->
+    <section id="tab-study" class="tp hidden">
+      <div class="sh">
+        <h2 class="stitle" id="study-title">👥 Study Group Finder</h2>
+        <p class="ssub" id="study-sub">See who's in the lab studying what — no internet needed</p>
+      </div>
+      <div class="sg-card">
+        <div class="sg-form-title" id="sg-form-title">📢 Announce What You're Studying</div>
+        <input id="sgLab" class="sg-input" type="text" placeholder="Which lab are you in?" />
+        <input id="sgSubj" class="sg-input" type="text" placeholder="Subject / Course (e.g. DBF510S)" />
+        <input id="sgNote" class="sg-input" type="text" placeholder="Short note (optional — e.g. 'doing past papers')" />
+        <button class="btnp" onclick="addSgEntry()" id="sg-btn">📢 I'm Here — Add Me to the List</button>
+      </div>
+      <div class="sh mt1">
+        <h3 class="stitle" style="font-size:1rem" id="sg-list-title">Currently Studying</h3>
+        <p class="ssub" id="sg-list-sub">Students who checked in today</p>
+      </div>
+      <div id="sgList" class="sg-list"></div>
+    </section>
+
+    <!-- ── DATA COST CALCULATOR ── -->
+    <section id="tab-calc" class="tp hidden">
+      <div class="sh">
+        <h2 class="stitle" id="calc-title">📊 Data Cost Calculator</h2>
+        <p class="ssub" id="calc-sub">Find out exactly how far your data goes at NUST</p>
+      </div>
+      <div class="calc-card">
+        <div class="calc-title" id="calc-card-title">Enter Your Data Package</div>
+        <div class="calc-row">
+          <span class="calc-label" id="calc-lbl-amt">Data Amount</span>
+          <input id="calcAmt" class="calc-input" type="number" value="1" min="0.1" step="0.1"/>
+          <select id="calcUnit" class="calc-select">
+            <option value="MB">MB</option>
+            <option value="GB" selected>GB</option>
+          </select>
+        </div>
+        <div class="calc-row">
+          <span class="calc-label" id="calc-lbl-op">Operator</span>
+          <select id="calcOp" class="calc-select">
+            <option value="mtc">MTC Namibia</option>
+            <option value="tnmobile">TN Mobile</option>
+            <option value="other">Other / Unknown</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="runCalc()" id="calc-btn-txt">🔢 Calculate My Data</button>
+        <div class="calc-results" id="calcResults"></div>
+      </div>
+      <div class="calc-card" style="margin-top:.75rem">
+        <div class="calc-title" id="calc-tips-title">💡 Data Saving Tips at NUST</div>
+        <div id="calcTips" style="display:flex;flex-direction:column;gap:.5rem;margin-top:.4rem"></div>
+      </div>
+    </section>
+
+    <!-- ── SHARE ── -->
+    <section id="tab-share" class="tp hidden">
+      <div class="sh">
+        <h2 class="stitle" id="share-title">📂 Peer-Sharing Portal</h2>
+        <p class="ssub" id="share-sub">Upload real files · Download &amp; share via Bluetooth / ShareIt</p>
+      </div>
+      <div class="sbar"><span style="font-size:1.15rem">💾</span><div class="sbari"><div class="sbarl" id="storage-lbl">Device Storage Used</div><div class="sbarg"><div class="sbarf" id="sfill" style="width:0%"></div></div><div class="sbars" id="stxt">Calculating…</div></div></div>
+      <div class="dzone" id="dz">
+        <input type="file" id="finput" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.txt,.mp4,.mov,.avi,.mkv,.webm,.jpg,.jpeg,.png,.gif,.zip" onchange="hfs(event)"/>
+        <div class="dzi">📁</div>
+        <div class="dzt" id="dz-title">Tap to choose files</div>
+        <div class="dzs" id="dz-sub">or drag &amp; drop here</div>
+        <div class="dztypes">PDF · PPTX · DOC · MP4 · MOV · Images · ZIP</div>
+      </div>
+      <div id="uform" class="uf hidden">
+        <div class="uft" id="uf-title">📤 Complete Your Upload</div>
+        <div class="fr">
+          <div id="fpl"></div>
+          <input id="usubj" type="text" class="finput" placeholder="Subject / Course code (e.g. DBF510S)"/>
+          <div class="pw" id="pw"><div class="pwb"><div class="pwf" id="pf"></div></div><div class="pwl" id="pl">Saving…</div></div>
+          <button class="btnp" id="ubtn" onclick="upf()">⬆ Save to Device</button>
+        </div>
+      </div>
+      <div class="sh mt1">
+        <h3 class="stitle" style="font-size:1rem" id="stored-title">Stored Files</h3>
+        <p class="ssub" id="fcnt">Loading…</p>
+      </div>
+      <div id="slist" class="sharelist"></div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section id="tab-about" class="tp hidden">
+      <div class="sh"><h2 class="stitle" id="about-title">About This App</h2></div>
+      <div class="abtcard">
+        <div class="abtlogo">N</div>
+        <h3 class="abtn">NUST TechAccess Hub</h3>
+        <p class="abtd" id="about-desc">An offline-first Progressive Web App helping NUST students access campus tech resources — even without internet or high-end devices.</p>
+        <hr class="divdr"/>
+        <ul class="flist">
+          <li><span class="flic">🖥</span><div><strong id="f1t">Lab Directory + Queue System</strong><small id="f1d">Find open labs, check capacity, and join a waitlist. Get notified when a seat opens up.</small></div></li>
+          <li><span class="flic">🗺</span><div><strong id="f2t">Interactive Campus Map</strong><small id="f2d">Offline SVG map with live lab status markers. Tap any pin for full lab details.</small></div></li>
+          <li><span class="flic">⚡</span><div><strong id="f3t">Loadshedding / Power Guide</strong><small id="f3d">See which labs have UPS or generator backup during power cuts, plus the weekly load schedule.</small></div></li>
+          <li><span class="flic">👥</span><div><strong id="f4t">Study Group Finder</strong><small id="f4d">Announce what you're studying and where. Find peers to study with — no internet needed.</small></div></li>
+          <li><span class="flic">📊</span><div><strong id="f5t">Data Cost Calculator</strong><small id="f5d">Enter your data package — see exactly how many PDFs, slides, and videos you can afford to download.</small></div></li>
+          <li><span class="flic">📂</span><div><strong id="f6t">Real File Upload &amp; Download</strong><small id="f6d">Upload PDFs, PPTXs, videos and more. Stored in IndexedDB — no server, no data cost.</small></div></li>
+          <li><span class="flic">🌍</span><div><strong id="f7t">Multilingual (English / Afrikaans)</strong><small id="f7d">Full app interface available in English and Afrikaans — the two most widely used languages at NUST.</small></div></li>
+          <li><span class="flic">📡</span><div><strong id="f8t">Offline-First PWA</strong><small id="f8d">Works without Wi-Fi after first load. Service Worker caches the full app shell.</small></div></li>
+        </ul>
+        <hr class="divdr"/>
+        <p class="abtf" id="about-footer">Prototype v4.0 · DST511S Design Thinking · NUST Faculty of Computing and Informatics · 2026<br>Stack: HTML5 · CSS3 · Vanilla JS · IndexedDB · SVG Map · Service Worker</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- File Preview Modal -->
+<div id="pmod" class="modal hidden">
+  <button class="modalclose" onclick="cprev()">✕</button>
+  <div class="modalinner"><div class="modaltitle" id="ptitle"></div><div id="pcont"></div></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   NUST TechAccess Hub v4 — Full App Logic
+   Features: Onboarding · Map · Lab Queue · Power Guide
+             Study Finder · Data Calculator · File Share
+             Multilingual (EN/AF/OW) · Data Saver
+══════════════════════════════════════════════════════ */
+
+// ── LANGUAGE STRINGS ────────────────────────────────
+const LANGS = {
+  en: {
+    appTitle:'TechAccess Hub', appSub:'NUST · Windhoek',
+    obTitle:'NUST TechAccess Hub', obSub:'Namibia University of Science & Technology',
+    obc1:'👤 Create Your Student Profile',
+    obName:'Full name', obSnum:'Student number (e.g. 22XXXXXXX)', obFac:'Faculty / Department',
+    obYrLbl:'Year of Study', yr:['1st','2nd','3rd','4th+'],
+    obc2:'📋 Consent & Terms of Use',
+    ctWhat:'What this app collects:',
+    ctBody:'Your name, student number, faculty and year of study are stored locally to demonstrate a student registration and consent system for our IT research prototype. No data is sent to any external server.',
+    ccLbl:'I have read and understood the above. I voluntarily consent to participate and confirm my information is accurate.',
+    obBtn:'✅ Register & Enter App', obReturn:'Already registered? Your profile loads automatically.',
+    tabLabs:'🖥 Labs', tabMap:'🗺 Map', tabPower:'⚡ Power', tabStudy:'👥 Study', tabCalc:'📊 Data $', tabShare:'📂 Share', tabAbout:'ℹ About',
+    labsTitle:'Campus Computer Labs', labsSub:'Live status · Tap a lab to view on map or join queue',
+    chipAll:'All', chipOpen:'Open', chipBusy:'Busy', chipClosed:'Closed',
+    mapTitle:'Campus Map 🗺', mapSub:'Tap a numbered marker to see lab details',
+    mapTap:'👆 Tap a marker to see lab info', mapTapSub:'Select any numbered pin on the map above',
+    legOpen:'Open', legBusy:'Busy', legClosed:'Closed', legPower:'Backup Power',
+    powerTitle:'⚡ Power Outage Guide', powerSub:'Which labs have backup power during loadshedding',
+    powerCardTitle:'🔋 Loadshedding / Power Cut Status', powerCardSub:'Labs with UPS or generator backup highlighted',
+    schedTitle:'📅 This Week\'s Load Schedule',
+    studyTitle:'👥 Study Group Finder', studySub:'See who\'s in the lab studying what — no internet needed',
+    sgFormTitle:'📢 Announce What You\'re Studying',
+    sgLabPh:'Which lab are you in?', sgSubjPh:'Subject / Course (e.g. DBF510S)', sgNotePh:'Short note (optional)',
+    sgBtn:'📢 I\'m Here — Add Me to the List',
+    sgListTitle:'Currently Studying', sgListSub:'Students who checked in today',
+    calcTitle:'📊 Data Cost Calculator', calcSub:'Find out exactly how far your data goes at NUST',
+    calcCardTitle:'Enter Your Data Package',
+    calcLblAmt:'Data Amount', calcLblOp:'Operator', calcBtnTxt:'🔢 Calculate My Data',
+    calcTipsTitle:'💡 Data Saving Tips at NUST',
+    shareTitle:'📂 Peer-Sharing Portal', shareSub:'Upload real files · Download & share via Bluetooth / ShareIt',
+    storageLbl:'Device Storage Used', dzTitle:'Tap to choose files', dzSub:'or drag & drop here',
+    ufTitle:'📤 Complete Your Upload', uSubjPh:'Subject / Course code (e.g. DBF510S)',
+    storedTitle:'Stored Files', aboutTitle:'About This App',
+    aboutDesc:'An offline-first Progressive Web App helping NUST students access campus tech resources — even without internet or high-end devices.',
+    aboutFooter:'Prototype v4.0 · DST511S Design Thinking · NUST Faculty of Computing and Informatics · 2026',
+    queueBtn:'🔔 Notify Me', queuedBtn:'✅ In Queue', mapBtn:'🗺 View on Map',
+    notifTxt:'🔔 A seat just opened at',
+    sgLeave:'Leave', sgJoin:'Contact',
+    open:'Open', busy:'Busy', closed:'Closed',
+  },
+  af: {
+    appTitle:'TechAccess Hub', appSub:'NUST · Windhoek',
+    obTitle:'NUST TechAccess Hub', obSub:'Namibiese Universiteit van Wetenskap en Tegnologie',
+    obc1:'👤 Skep Jou Studenteprofiel',
+    obName:'Volle naam', obSnum:'Studentenommer (bv. 22XXXXXXX)', obFac:'Fakulteit / Departement',
+    obYrLbl:'Studiejaar', yr:['1ste','2de','3de','4de+'],
+    obc2:'📋 Toestemming en Gebruiksvoorwaardes',
+    ctWhat:'Wat hierdie app versamel:',
+    ctBody:'Jou naam, studentenommer, fakulteit en studiejaar word plaaslik gestoor as deel van ons IT-navorsingsprototipe. Geen data word na enige eksterne bediener gestuur nie.',
+    ccLbl:'Ek het bostaande gelees en verstaan. Ek stem vrywillig in om deel te neem.',
+    obBtn:'✅ Registreer & Betree die App', obReturn:'Reeds geregistreer? Jou profiel laai outomaties.',
+    tabLabs:'🖥 Labs', tabMap:'🗺 Kaart', tabPower:'⚡ Krag', tabStudy:'👥 Studie', tabCalc:'📊 Data $', tabShare:'📂 Deel', tabAbout:'ℹ Info',
+    labsTitle:'Kampus Rekenaarlabs', labsSub:'Regstreekse status · Tik op \'n lab',
+    chipAll:'Alles', chipOpen:'Oop', chipBusy:'Besig', chipClosed:'Gesluit',
+    mapTitle:'Kampuskaart 🗺', mapSub:'Tik op \'n genommerde merker',
+    mapTap:'👆 Tik op \'n merker vir inligting', mapTapSub:'Kies enige genommerde pin op die kaart',
+    legOpen:'Oop', legBusy:'Besig', legClosed:'Gesluit', legPower:'Reserwe Krag',
+    powerTitle:'⚡ Beurtkrag Gids', powerSub:'Watter labs het reserwe krag tydens beurtkrag',
+    powerCardTitle:'🔋 Beurtkrag Status', powerCardSub:'Labs met UPS of kragopwekker uitgelig',
+    schedTitle:'📅 Hierdie Week se Skedule',
+    studyTitle:'👥 Studiegroep Soeker', studySub:'Sien wie studeer wat in die lab',
+    sgFormTitle:'📢 Kondig Aan Wat Jy Studeer',
+    sgLabPh:'In watter lab is jy?', sgSubjPh:'Vak / Kursus', sgNotePh:'Kort nota (opsioneel)',
+    sgBtn:'📢 Ek Is Hier — Voeg My By',
+    sgListTitle:'Tans Besig om te Studeer', sgListSub:'Studente wat vandag ingeboek het',
+    calcTitle:'📊 Data Koste Berekenaar', calcSub:'Sien presies hoever jou data by NUST gaan',
+    calcCardTitle:'Voer Jou Datapakket In',
+    calcLblAmt:'Data Hoeveelheid', calcLblOp:'Operateur', calcBtnTxt:'🔢 Bereken My Data',
+    calcTipsTitle:'💡 Data Bespaartips by NUST',
+    shareTitle:'📂 Portaal vir Gelyktydige Deel', shareSub:'Laai regte lêers op · Laai af en deel via Bluetooth',
+    storageLbl:'Toestel Berging Gebruik', dzTitle:'Tik om lêers te kies', dzSub:'of sleep en laat val hier',
+    ufTitle:'📤 Voltooi Jou Oplaai', uSubjPh:'Vak / Kursuskode',
+    storedTitle:'Gestoorte Lêers', aboutTitle:'Oor Hierdie App',
+    aboutDesc:'\'n Vanlyngebaseerde Progressive Web App wat NUST-studente help om kampustegnologiehulpbronne te gebruik.',
+    aboutFooter:'Prototipe v4.0 · DST511S Ontwerpsdenke · NUST Fakulteit van Rekenaarswetenskap · 2026',
+    queueBtn:'🔔 Stel My In Kennis', queuedBtn:'✅ In Wachtrij', mapBtn:'🗺 Sien op Kaart',
+    notifTxt:'🔔 \'n Sitplek het oopgemaak by',
+    sgLeave:'Verlaat', sgJoin:'Kontak',
+    open:'Oop', busy:'Besig', closed:'Gesluit',
+  }
+};
+let curLang = 'en';
+let T = LANGS.en;
+
+function setLang(code, btn){
+  curLang = code;
+  T = LANGS[code];
+  // Update all lang buttons
+  document.querySelectorAll('.lang-btn,.lbarpill').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`.lang-btn[onclick*="'${code}'"],.lbarpill[onclick*="'${code}'"]`).forEach(b => b.classList.add('active'));
+  applyLang();
+  rl();
+  renderPower();
+  renderSgList();
+  renderCalcTips();
+  showToast('🌍 Language: ' + ({en:'English',af:'Afrikaans'}[code] || code));
+}
+
+function applyLang(){
+  const s = (id, txt) => { const el = document.getElementById(id); if(el && txt !== undefined) el.textContent = txt; };
+  const sp = (id, txt) => { const el = document.getElementById(id); if(el && txt !== undefined) el.placeholder = txt; };
+  // Onboarding
+  s('ob-title-txt', T.obTitle); s('ob-sub-txt', T.obSub);
+  s('obc1', T.obc1);
+  sp('obN', T.obName); sp('obS', T.obSnum); sp('obF', T.obFac);
+  s('ob-yr-lbl', T.obYrLbl);
+  ['yr1','yr2','yr3','yr4'].forEach((id,i) => s(id, T.yr[i]));
+  s('obc2', T.obc2); s('ct-what', T.ctWhat); s('ct-body', T.ctBody);
+  s('cc-lbl', T.ccLbl); s('obbtn', T.obBtn); s('ob-return-txt', T.obReturn);
+  // Tabs
+  s('tab-labs-btn', T.tabLabs); s('tab-map-btn', T.tabMap); s('tab-power-btn', T.tabPower);
+  s('tab-study-btn', T.tabStudy); s('tab-calc-btn', T.tabCalc);
+  s('tab-share-btn', T.tabShare); s('tab-about-btn', T.tabAbout);
+  // Labs
+  s('labs-title', T.labsTitle); s('labs-sub', T.labsSub);
+  s('chip-all', T.chipAll); s('chip-open', T.chipOpen); s('chip-busy', T.chipBusy); s('chip-closed', T.chipClosed);
+  // Map
+  s('map-title', T.mapTitle); s('map-sub', T.mapSub);
+  s('map-tap-txt', T.mapTap); s('map-tap-sub', T.mapTapSub);
+  s('leg-open', T.legOpen); s('leg-busy', T.legBusy); s('leg-closed', T.legClosed); s('leg-power', T.legPower);
+  // Power
+  s('power-title', T.powerTitle); s('power-sub', T.powerSub);
+  s('power-card-title', T.powerCardTitle); s('power-card-sub', T.powerCardSub);
+  s('sched-title', T.schedTitle);
+  // Study
+  s('study-title', T.studyTitle); s('study-sub', T.studySub);
+  s('sg-form-title', T.sgFormTitle);
+  sp('sgLab', T.sgLabPh); sp('sgSubj', T.sgSubjPh); sp('sgNote', T.sgNotePh);
+  s('sg-btn', T.sgBtn); s('sg-list-title', T.sgListTitle); s('sg-list-sub', T.sgListSub);
+  // Calc
+  s('calc-title', T.calcTitle); s('calc-sub', T.calcSub);
+  s('calc-card-title', T.calcCardTitle);
+  s('calc-lbl-amt', T.calcLblAmt); s('calc-lbl-op', T.calcLblOp);
+  s('calc-btn-txt', T.calcBtnTxt); s('calc-tips-title', T.calcTipsTitle);
+  // Share
+  s('share-title', T.shareTitle); s('share-sub', T.shareSub);
+  s('storage-lbl', T.storageLbl); s('dz-title', T.dzTitle); s('dz-sub', T.dzSub);
+  s('uf-title', T.ufTitle);
+  sp('usubj', T.uSubjPh);
+  s('stored-title', T.storedTitle);
+  // About
+  s('about-title', T.aboutTitle); s('about-desc', T.aboutDesc); s('about-footer', T.aboutFooter);
+}
+
+// ── IndexedDB ────────────────────────────────────────
+const DBN='NUSTv4',DBV=5,STORE='files';
+let db=null;
+function odb(){return new Promise((res,rej)=>{if(db){res(db);return;}const r=indexedDB.open(DBN,DBV);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});};r.onsuccess=e=>{db=e.target.result;res(db);};r.onerror=e=>rej(e.target.error);});}
+const txo=(m='readonly')=>db.transaction(STORE,m).objectStore(STORE);
+const dba=r=>new Promise((res,rej)=>{const q=txo('readwrite').add(r);q.onsuccess=e=>res(e.target.result);q.onerror=e=>rej(e.target.error);});
+const dbga=()=>new Promise((res,rej)=>{const q=txo().getAll();q.onsuccess=e=>res(e.target.result);q.onerror=e=>rej(e.target.error);});
+const dbg=id=>new Promise((res,rej)=>{const q=txo().get(id);q.onsuccess=e=>res(e.target.result);q.onerror=e=>rej(e.target.error);});
+const dbd=id=>new Promise((res,rej)=>{const q=txo('readwrite').delete(id);q.onsuccess=()=>res();q.onerror=e=>rej(e.target.error);});
+
+// ── LocalStorage keys ────────────────────────────────
+const LPK='nust_p4', LSK='nust_s4', LSESS='nust_sess4', LQUEUE='nust_queue4', LSGROUP='nust_sg4';
+
+// ── Onboarding ───────────────────────────────────────
+let selYr=null;
+function sy(y,el){selYr=y;document.querySelectorAll('.year-pill').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');vob();}
+function vob(){const ok=document.getElementById('obN').value.trim()&&document.getElementById('obS').value.trim()&&document.getElementById('obF').value.trim()&&selYr&&document.getElementById('cc').checked;document.getElementById('obbtn').disabled=!ok;}
+['obN','obS','obF'].forEach(id=>document.getElementById(id).addEventListener('input',vob));
+
+function sob(){
+  const n=document.getElementById('obN').value.trim(),s=document.getElementById('obS').value.trim(),f=document.getElementById('obF').value.trim();
+  if(!n||!s||!f||!selYr){document.getElementById('oberr').textContent='Please fill in all fields.';return;}
+  if(!document.getElementById('cc').checked){document.getElementById('oberr').textContent='Please accept the consent terms.';return;}
+  const p={name:n,studentNum:s,faculty:f,year:selYr,consentDate:Date.now(),consentGiven:true};
+  localStorage.setItem(LPK,JSON.stringify(p));
+  const sts=JSON.parse(localStorage.getItem(LSK)||'[]');
+  if(!sts.find(x=>x.studentNum===s)){sts.push({...p,id:Date.now(),loginCount:1,lastLogin:Date.now()});}
+  else{const i=sts.findIndex(x=>x.studentNum===s);sts[i].loginCount=(sts[i].loginCount||0)+1;sts[i].lastLogin=Date.now();}
+  localStorage.setItem(LSK,JSON.stringify(sts));
+  recSess(); launch(p);
+}
+function recSess(){const sess=JSON.parse(localStorage.getItem(LSESS)||'[]');const p=JSON.parse(localStorage.getItem(LPK)||'{}');sess.push({studentNum:p.studentNum,name:p.name,time:Date.now()});if(sess.length>200)sess.splice(0,sess.length-200);localStorage.setItem(LSESS,JSON.stringify(sess));}
+function launch(p){document.getElementById('ob').classList.add('hidden');document.getElementById('app').classList.remove('hidden');applyP(p);applyLang();rl();renderPower();renderSgList();renderCalcTips();rsl();ustr();showToast('Welcome, '+p.name.split(' ')[0]+'! 👋');}
+function applyP(p){document.getElementById('wava').textContent=p.name.charAt(0).toUpperCase();document.getElementById('wname').textContent=p.name;document.getElementById('wsub').textContent=p.faculty+' · '+p.studentNum;const yl=['','1st Year','2nd Year','3rd Year','4th Year+'];document.getElementById('wyr').textContent=yl[p.year]||'Year '+p.year;}
+function chkp(){try{const p=JSON.parse(localStorage.getItem(LPK)||'null');if(p&&p.name&&p.studentNum&&p.year){recSess();launch(p);return true;}}catch(e){}return false;}
+
+// ── Labs data ─────────────────────────────────────────
+const LABS=[
+  {id:1,name:"Main IT Lab (Block C)",location:"Block C, Ground Floor",hours:"07:30–21:00",seats:40,occupied:12,status:"open",notes:"Windows 10 · Fast Wi-Fi · Printing",hasPower:true,powerType:'ups'},
+  {id:2,name:"Engineering Computing Lab",location:"Block A, Room 104",hours:"08:00–18:00",seats:30,occupied:28,status:"busy",notes:"AutoCAD & MATLAB installed",hasPower:true,powerType:'gen'},
+  {id:3,name:"Library Digital Centre",location:"Library, 1st Floor",hours:"07:00–22:00",seats:50,occupied:10,status:"open",notes:"Quiet zone · Printing · Scanning",hasPower:true,powerType:'ups'},
+  {id:4,name:"Business School Lab",location:"Block D, Room 201",hours:"08:00–17:00",seats:25,occupied:25,status:"closed",notes:"Closed – reserved for exam prep",hasPower:false,powerType:'none'},
+  {id:5,name:"Student Hub Open Lab",location:"Student Centre, Ground",hours:"06:30–23:00",seats:20,occupied:5,status:"open",notes:"Open to all · No booking needed",hasPower:false,powerType:'none'},
+];
+let sf='all', labQueues=JSON.parse(localStorage.getItem(LQUEUE)||'{}');
+
+function rl(){
+  const q=(document.getElementById('lsearch')?.value||'').toLowerCase();
+  const el=document.getElementById('ll');if(!el)return;
+  const rows=LABS.filter(l=>(sf==='all'||l.status===sf)&&(!q||l.name.toLowerCase().includes(q)||l.location.toLowerCase().includes(q)));
+  if(!rows.length){el.innerHTML=`<p style="color:var(--mid);font-size:.78rem;padding:.75rem 0">No labs match.</p>`;return;}
+  const fc={open:'fo',busy:'fb',closed:'fc'};
+  const profile=JSON.parse(localStorage.getItem(LPK)||'{}');
+  el.innerHTML=rows.map(l=>{
+    const pct=Math.round((l.occupied/l.seats)*100),av=l.seats-l.occupied;
+    const sl=T[l.status]||(l.status[0].toUpperCase()+l.status.slice(1));
+    const inQueue=labQueues[l.id]&&labQueues[l.id].includes(profile.studentNum||'');
+    const qCount=(labQueues[l.id]||[]).length;
+    const powerBadge=l.hasPower?`<span class="spill power">🔋 ${l.powerType==='ups'?'UPS':'GEN'}</span>`:'';
+    const queueBadge=qCount>0?`<span class="queue-badge">🔔 ${qCount} waiting</span>`:'';
+    return`<div class="lcard s${l.status}">
+      <div class="lh">
+        <div class="lname">${l.name}</div>
+        <span class="spill ${l.status}">${sl}</span>
+        ${powerBadge}
+      </div>
+      <div class="lmeta">
+        <span>📍 <strong>${l.location}</strong></span>
+        <span>⏰ <strong>${l.hours}</strong></span>
+        <span>💺 <strong>${av}/${l.seats}</strong> free</span>
+        ${queueBadge}
+      </div>
+      <div class="lbar"><div class="lbarl">Capacity: ${pct}% used</div><div class="lbarg"><div class="lbarf ${fc[l.status]}" style="width:${pct}%"></div></div></div>
+      <p class="lnote">ℹ ${l.notes}</p>
+      <div class="lcard-btns">
+        <button class="lcbtn lcbtn-map" onclick="gtm(${l.id})">${T.mapBtn||'🗺 View on Map'}</button>
+        ${l.status==='busy'?`<button class="lcbtn ${inQueue?'lcbtn-queued':'lcbtn-queue'}" onclick="toggleQueue(${l.id})">${inQueue?(T.queuedBtn||'✅ In Queue'):(T.queueBtn||'🔔 Notify Me')}</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function fs(s,el){sf=s;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('ca'));el.classList.add('ca');rl();}
+
+// ── Queue / Waitlist ──────────────────────────────────
+function toggleQueue(labId){
+  const profile=JSON.parse(localStorage.getItem(LPK)||'{}');
+  const snum=profile.studentNum||('guest_'+Date.now());
+  if(!labQueues[labId]) labQueues[labId]=[];
+  const idx=labQueues[labId].indexOf(snum);
+  if(idx>=0){labQueues[labId].splice(idx,1);showToast('❌ Removed from queue');}
+  else{labQueues[labId].push(snum);showToast('🔔 You\'re in the queue! We\'ll notify you.');}
+  localStorage.setItem(LQUEUE,JSON.stringify(labQueues));
+  rl();
+  // Simulate notification after 4 seconds for demo
+  if(idx<0){setTimeout(()=>{const lab=LABS.find(l=>l.id===labId);fireNotif(`${T.notifTxt||'🔔 A seat just opened at'} ${lab.name}!`);},4000);}
+}
+function fireNotif(msg){
+  document.getElementById('notifText').textContent=msg;
+  document.getElementById('notifBanner').classList.remove('hidden');
+  setTimeout(closeNotif,6000);
+}
+function closeNotif(){document.getElementById('notifBanner').classList.add('hidden');}
+
+// ── Map ───────────────────────────────────────────────
+function sml(id){
+  const l=LABS.find(x=>x.id===id);if(!l)return;
+  const sc={open:'#DCFCE7',busy:'#FEE2E2',closed:'#F1F5F9'},tc={open:'#16A34A',busy:'#DC2626',closed:'#64748B'};
+  const sl=T[l.status]||(l.status[0].toUpperCase()+l.status.slice(1));
+  const powerStr=l.hasPower?` · 🔋 ${l.powerType==='ups'?'UPS Backup':'Generator'}`:'';
+  document.getElementById('mib').innerHTML=`<div class="mapin">📍 ${l.name}</div><div class="mapim">🏢 ${l.location}<br>⏰ ${l.hours}<br>💺 ${l.seats-l.occupied} of ${l.seats} seats free${powerStr}<br>ℹ ${l.notes}</div><span class="mapis" style="background:${sc[l.status]};color:${tc[l.status]}">● ${sl}</span>`;
+  document.querySelectorAll('[id^=mk]').forEach(m=>m.querySelector('circle').setAttribute('stroke-width','2.5'));
+  const mk=document.getElementById('mk'+id);if(mk)mk.querySelector('circle').setAttribute('stroke-width','5');
+  showToast('📍 '+l.name);
+}
+function gtm(id){st('map',document.querySelector('#tab-map-btn'));setTimeout(()=>sml(id),200);}
+
+// ── Power Outage ──────────────────────────────────────
+const SCHEDULE=[
+  {day:'Mon',time:'06:00–08:30',stage:'s2',label:'Stage 2'},
+  {day:'Tue',time:'No outage',stage:'none',label:'None'},
+  {day:'Wed',time:'10:00–12:30',stage:'s3',label:'Stage 3'},
+  {day:'Thu',time:'No outage',stage:'none',label:'None'},
+  {day:'Fri',time:'18:00–20:30',stage:'s2',label:'Stage 2'},
+  {day:'Sat',time:'08:00–10:30',stage:'s3',label:'Stage 3'},
+  {day:'Sun',time:'No outage',stage:'none',label:'None'},
+];
+
+function renderPower(){
+  const pl=document.getElementById('powerList');
+  if(!pl)return;
+  const typeLabel={ups:'UPS Backup',gen:'Generator',none:'No Backup'};
+  const typeTag={ups:'ups',gen:'gen',none:'none'};
+  pl.innerHTML=LABS.map(l=>`
+    <div class="power-row ${l.hasPower?'has-power':'no-power'}">
+      <span class="power-ico">${l.hasPower?(l.powerType==='ups'?'🔋':'⚙️'):'🔌'}</span>
+      <div style="flex:1">
+        <div class="power-name">${l.name}</div>
+        <div class="power-note">${l.location} · ${l.hours}</div>
+      </div>
+      <span class="power-tag ${typeTag[l.powerType]||'none'}">${typeLabel[l.powerType]||'No Backup'}</span>
+    </div>`).join('');
+
+  const sl=document.getElementById('schedList');
+  if(!sl)return;
+  sl.innerHTML=SCHEDULE.map(r=>`
+    <div class="sched-row">
+      <span class="sched-day">${r.day}</span>
+      <span class="sched-time">${r.time}</span>
+      <span class="sched-stage ${r.stage}">${r.label}</span>
+    </div>`).join('');
+}
+
+// ── Study Group ───────────────────────────────────────
+function addSgEntry(){
+  const lab=document.getElementById('sgLab').value.trim();
+  const subj=document.getElementById('sgSubj').value.trim();
+  const note=document.getElementById('sgNote').value.trim();
+  if(!lab||!subj){showToast('⚠ Please enter a lab and subject');return;}
+  const profile=JSON.parse(localStorage.getItem(LPK)||'{}');
+  const entries=JSON.parse(localStorage.getItem(LSGROUP)||'[]');
+  // Remove old entry by same student
+  const filtered=entries.filter(e=>e.studentNum!==profile.studentNum);
+  filtered.unshift({id:Date.now(),name:profile.name||'Anonymous',studentNum:profile.studentNum||'?',lab,subject:subj,note,time:Date.now()});
+  // Keep only today's entries
+  const today=new Date().toDateString();
+  const todayOnly=filtered.filter(e=>new Date(e.time).toDateString()===today);
+  localStorage.setItem(LSGROUP,JSON.stringify(todayOnly));
+  document.getElementById('sgLab').value='';
+  document.getElementById('sgSubj').value='';
+  document.getElementById('sgNote').value='';
+  renderSgList();
+  showToast('📢 You\'re now visible to other students!');
+}
+
+function removeSgEntry(id){
+  const entries=JSON.parse(localStorage.getItem(LSGROUP)||'[]');
+  localStorage.setItem(LSGROUP,JSON.stringify(entries.filter(e=>e.id!==id)));
+  renderSgList();
+  showToast('👋 Removed from study list');
+}
+
+function renderSgList(){
+  const el=document.getElementById('sgList');if(!el)return;
+  const profile=JSON.parse(localStorage.getItem(LPK)||'{}');
+  const today=new Date().toDateString();
+  const entries=JSON.parse(localStorage.getItem(LSGROUP)||'[]').filter(e=>new Date(e.time).toDateString()===today);
+  if(!entries.length){el.innerHTML=`<div class="sg-empty">👀 No one has checked in yet today.<br>Be the first to announce your study session!</div>`;return;}
+  el.innerHTML=entries.map(e=>`
+    <div class="sg-item">
+      <div class="sg-avatar">${e.name.charAt(0).toUpperCase()}</div>
+      <div style="flex:1;min-width:0">
+        <div class="sg-name">${e.name} <span class="sg-subjtag">${e.subject}</span></div>
+        <div class="sg-meta">📍 ${e.lab}${e.note?' · '+e.note:''} · ${fmtAgo(e.time)}</div>
+      </div>
+      ${e.studentNum===profile.studentNum
+        ?`<button class="sg-leave" onclick="removeSgEntry(${e.id})">${T.sgLeave||'Leave'}</button>`
+        :`<button class="sg-join" onclick="showToast('📲 Find them in the lab!')">${T.sgJoin||'Contact'}</button>`
+      }
+    </div>`).join('');
+}
+
+function fmtAgo(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return'Just now';if(m<60)return m+'m ago';return Math.floor(m/60)+'h ago';}
+
+// ── Data Cost Calculator ──────────────────────────────
+const FILE_SIZES={
+  'PDF (lecture notes)': 0.8,       // MB
+  'PPTX (slide deck)': 3.5,
+  'Video lecture (10 min)': 45,
+  'eBook / Textbook': 12,
+  'Past exam paper': 0.3,
+  'Audio lecture (10 min)': 9,
+  'Image / Diagram': 0.25,
+  'ZIP (course pack)': 25,
+};
+const TIPS=[
+  {en:'Use Data Saver mode on this app — cuts page weight to kilobytes.',af:'Gebruik Data Saver modus — verminder bladsy-gewig tot kilogrepe.',ow:'Longitha Data Saver okulongitha omawano mashona.'},
+  {en:'Download files on campus Wi-Fi, then read offline.',af:'Laai lêers af op kampus-Wi-Fi, dan lees vanlyn.',ow:'Hupa oifaele monghandjo yoWi-Fi, elonge vanhu.'},
+  {en:'Prefer PDFs over videos — a PDF uses 50× less data.',af:'Kies PDF\'s bo video\'s — \'n PDF gebruik 50× minder data.',ow:'Longitha PDF nenge video — PDF yi longitha data ya shimwe.'},
+  {en:'Share files via Bluetooth or ShareIt — zero data cost.',af:'Deel lêers via Bluetooth of ShareIt — geen data koste.',ow:'Goveka oifaele naBluetoothata — kauta data.'},
+  {en:'Turn off auto-play on YouTube and streaming apps.',af:'Skakel outomatiese afspeel op YouTube en stromingsprogramme af.',ow:'Kala owina auto-play YouTube noapps.'},
+];
+
+function renderCalcTips(){
+  const el=document.getElementById('calcTips');if(!el)return;
+  el.innerHTML=TIPS.map(t=>`<div style="display:flex;align-items:flex-start;gap:.5rem;padding:.5rem .65rem;background:var(--chalk);border-radius:8px;border:1.5px solid var(--border)"><span style="font-size:.9rem;flex-shrink:0">💡</span><span style="font-size:.68rem;color:var(--dark);line-height:1.55">${t[curLang]||t.en}</span></div>`).join('');
+}
+
+function runCalc(){
+  let amt=parseFloat(document.getElementById('calcAmt').value)||1;
+  const unit=document.getElementById('calcUnit').value;
+  if(unit==='GB') amt*=1024; // convert to MB
+  const results=document.getElementById('calcResults');
+  if(amt<=0){showToast('⚠ Please enter a valid data amount');return;}
+  const maxPct=Object.values(FILE_SIZES).reduce((a,b)=>Math.max(a,b),0);
+  results.innerHTML=Object.entries(FILE_SIZES).map(([label,sizeMB])=>{
+    const count=Math.floor(amt/sizeMB);
+    const barPct=Math.min(100,Math.round((count/(amt/Math.min(...Object.values(FILE_SIZES))))*3));
+    return`<div class="calc-result-row">
+      <div>
+        <div class="calc-result-label">${label}</div>
+        <div class="calc-result-bar"><div class="calc-result-fill" style="width:${Math.min(100,barPct)}%"></div></div>
+      </div>
+      <div class="calc-result-value">${count>0?count+'×':'< 1'}</div>
+    </div>`;
+  }).join('');
+  showToast(`📊 Calculated for ${amt>=1024?(amt/1024).toFixed(1)+' GB':amt.toFixed(0)+' MB'}`);
+}
+
+// ── File helpers ──────────────────────────────────────
+function gfi(n=''){const e=n.split('.').pop().toLowerCase();const m={pdf:{icon:'📄',cls:'ipdf',label:'PDF',pv:'pdf'},ppt:{icon:'📊',cls:'ippt',label:'PPT',pv:false},pptx:{icon:'📊',cls:'ippt',label:'PPTX',pv:false},doc:{icon:'📝',cls:'idoc',label:'DOC',pv:false},docx:{icon:'📝',cls:'idoc',label:'DOCX',pv:false},txt:{icon:'📄',cls:'idoc',label:'TXT',pv:'text'},mp4:{icon:'🎥',cls:'ivid',label:'MP4',pv:'video'},mov:{icon:'🎥',cls:'ivid',label:'MOV',pv:'video'},webm:{icon:'🎥',cls:'ivid',label:'WEBM',pv:'video'},jpg:{icon:'🖼',cls:'iimg',label:'JPG',pv:'image'},jpeg:{icon:'🖼',cls:'iimg',label:'JPEG',pv:'image'},png:{icon:'🖼',cls:'iimg',label:'PNG',pv:'image'},gif:{icon:'🖼',cls:'iimg',label:'GIF',pv:'image'},zip:{icon:'🗜',cls:'ioth',label:'ZIP',pv:false}};return m[e]||{icon:'📁',cls:'ioth',label:e.toUpperCase()||'FILE',pv:false};}
+const fsz=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':b<1073741824?(b/1048576).toFixed(1)+' MB':(b/1073741824).toFixed(2)+' GB';
+const fdt=ts=>new Date(ts).toLocaleDateString('en-NA',{day:'numeric',month:'short',year:'numeric'});
+const slp=ms=>new Promise(r=>setTimeout(r,ms));
+
+let pf2=[];
+function hfs(e){const f=Array.from(e.target.files);if(!f.length)return;pf2=f;rpv();}
+const dzEl=document.getElementById('dz');
+dzEl.addEventListener('dragover',e=>{e.preventDefault();dzEl.classList.add('dzo');});
+dzEl.addEventListener('dragleave',()=>dzEl.classList.remove('dzo'));
+dzEl.addEventListener('drop',e=>{e.preventDefault();dzEl.classList.remove('dzo');const f=Array.from(e.dataTransfer.files);if(f.length){pf2=f;rpv();}});
+function rpv(){document.getElementById('fpl').innerHTML=pf2.map((f,i)=>{const{icon}=gfi(f.name);return`<div class="fprev"><span class="fpico">${icon}</span><div class="fpinf"><div class="fpname">${f.name}</div><div class="fpsize">${fsz(f.size)}</div></div><button class="fprem" onclick="rrpv(${i})">✕</button></div>`;}).join('');document.getElementById('uform').classList.toggle('hidden',pf2.length===0);}
+function rrpv(i){pf2.splice(i,1);if(!pf2.length){document.getElementById('uform').classList.add('hidden');document.getElementById('finput').value='';}else rpv();}
+
+async function upf(){
+  if(!pf2.length)return;
+  const subj=document.getElementById('usubj').value.trim();if(!subj){showToast('⚠ '+T.uSubjPh);return;}
+  const prof=JSON.parse(localStorage.getItem(LPK)||'{}'),upl=prof.name||'Unknown';
+  const btn=document.getElementById('ubtn'),pw=document.getElementById('pw'),pfEl=document.getElementById('pf'),pl=document.getElementById('pl');
+  btn.disabled=true;btn.textContent='⏳ Saving…';pw.classList.add('vis');
+  try{
+    await odb();
+    for(let i=0;i<pf2.length;i++){const file=pf2[i];pl.textContent=`Saving ${i+1}/${pf2.length}: ${file.name}`;pfEl.style.width=Math.round(((i+.5)/pf2.length)*100)+'%';const buf=await file.arrayBuffer();await dba({name:file.name,size:file.size,mime:file.type||'application/octet-stream',subject:subj,uploader:upl,uploadedAt:Date.now(),data:buf});}
+    pfEl.style.width='100%';pl.textContent='✅ Done!';await slp(500);
+    pf2=[];document.getElementById('finput').value='';document.getElementById('fpl').innerHTML='';document.getElementById('uform').classList.add('hidden');document.getElementById('usubj').value='';
+    pw.classList.remove('vis');pfEl.style.width='0%';btn.disabled=false;btn.textContent='⬆ Save to Device';
+    showToast('✅ Files saved!');await rsl();await ustr();
+  }catch(err){showToast('❌ Save failed: '+err.message);btn.disabled=false;btn.textContent='⬆ Save to Device';pw.classList.remove('vis');}
+}
+
+async function dlf(id){try{await odb();const r=await dbg(id);if(!r){showToast('❌ File not found');return;}const blob=new Blob([r.data],{type:r.mime}),url=URL.createObjectURL(blob);const a=Object.assign(document.createElement('a'),{href:url,download:r.name});document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1500);showToast('⬇ Downloading: '+r.name);}catch(err){showToast('❌ Download failed: '+err.message);}}
+
+async function pvf(id){try{await odb();const r=await dbg(id);if(!r){showToast('❌ File not found');return;}const{pv}=gfi(r.name);if(!pv){showToast('ℹ Preview unavailable — use Download');return;}const blob=new Blob([r.data],{type:r.mime}),url=URL.createObjectURL(blob);document.getElementById('ptitle').textContent=r.name;const c=document.getElementById('pcont');if(pv==='image')c.innerHTML=`<img src="${url}" alt="${r.name}"/>`;else if(pv==='video')c.innerHTML=`<video controls src="${url}" style="width:100%;border-radius:9px"></video>`;else if(pv==='pdf')c.innerHTML=`<iframe src="${url}" style="width:100%;height:60vh;border:none;border-radius:9px"></iframe>`;else if(pv==='text'){const t=new TextDecoder().decode(r.data);c.innerHTML=`<pre style="white-space:pre-wrap;font-size:.72rem;font-family:var(--fm);padding:.5rem;background:var(--chalk);border-radius:9px;max-height:55vh;overflow:auto">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>`;}document.getElementById('pmod').classList.remove('hidden');}catch(err){showToast('❌ Preview failed: '+err.message);}}
+function cprev(){document.getElementById('pmod').classList.add('hidden');document.getElementById('pcont').innerHTML='';}
+document.getElementById('pmod').addEventListener('click',function(e){if(e.target===this)cprev();});
+
+async function delf(id,name){if(!confirm(`Delete "${name}"?\nThis cannot be undone.`))return;try{await odb();await dbd(id);showToast('🗑 Deleted: '+name);await rsl();await ustr();}catch(err){showToast('❌ Delete failed: '+err.message);}}
+
+async function rsl(){
+  const list=document.getElementById('slist'),cnt=document.getElementById('fcnt');
+  list.innerHTML='<div class="sempty"><span class="semptyi">⏳</span>Loading…</div>';
+  try{await odb();const recs=(await dbga()).sort((a,b)=>b.uploadedAt-a.uploadedAt);cnt.textContent=recs.length?`${recs.length} file${recs.length>1?'s':''} stored on this device`:'No files yet — upload one above';if(!recs.length){list.innerHTML='<div class="sempty"><span class="semptyi">📭</span>No files yet.<br>Upload a PDF, PPTX, video or image above!</div>';return;}list.innerHTML=recs.map(r=>{const{icon,cls,label,pv}=gfi(r.name);return`<div class="sharecard"><div class="sct"><div class="sfico ${cls}">${icon}</div><div class="sfinfo"><div class="sfname">${r.name}</div><div class="sftags"><span class="tag tagtype">${label}</span><span class="tag tagsz">${fsz(r.size)}</span></div><div class="sfup">📚 ${r.subject} · 👤 ${r.uploader}<br>📅 ${fdt(r.uploadedAt)}</div></div></div><div class="sfact"><button class="btns btnd" onclick="dlf(${r.id})">⬇ Download</button>${pv?`<button class="btns btnpf" onclick="pvf(${r.id})">👁 Preview</button>`:''}<button class="btns btndel" onclick="delf(${r.id},'${r.name.replace(/'/g,"\\'")}')">🗑 Delete</button></div></div>`;}).join('');}catch(err){list.innerHTML=`<div class="sempty">❌ Could not load: ${err.message}</div>`;}
+}
+async function ustr(){try{await odb();const recs=await dbga();const total=recs.reduce((s,r)=>s+(r.size||0),0);const pct=Math.min(100,Math.round((total/(50*1024*1024))*100));document.getElementById('sfill').style.width=pct+'%';document.getElementById('stxt').textContent=`${fsz(total)} used · ${recs.length} file${recs.length!==1?'s':''} · ~50 MB available`;}catch{document.getElementById('stxt').textContent='Storage info unavailable';}}
+
+// ── Tabs ──────────────────────────────────────────────
+function st(id,btn){document.querySelectorAll('.tp').forEach(p=>{p.classList.remove('active');p.classList.add('hidden');});document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id)?.classList.replace('hidden','active');if(btn)btn.classList.add('active');}
+
+// ── Data Saver ────────────────────────────────────────
+let dsOn=false;
+function tds(){dsOn=!dsOn;document.body.classList.toggle('ds',dsOn);document.getElementById('dsb').classList.toggle('hidden',!dsOn);showToast(dsOn?'⚡ Data Saver ON':'🎨 Data Saver OFF');}
+
+// ── Network ───────────────────────────────────────────
+function unet(){const on=navigator.onLine;document.getElementById('onbadge').classList.toggle('hidden',!on);document.getElementById('obadge').classList.toggle('hidden',on);}
+window.addEventListener('online',()=>{unet();showToast('✅ Back online');});
+window.addEventListener('offline',()=>{unet();showToast('📴 Offline — app still works');});
+
+// ── Toast ─────────────────────────────────────────────
+let tt;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden','fade');clearTimeout(tt);tt=setTimeout(()=>{t.classList.add('fade');setTimeout(()=>t.classList.add('hidden'),350);},3200);}
+
+// ── Init ──────────────────────────────────────────────
+(async()=>{
+  unet();
+  if(!chkp()){ applyLang(); }
+  // Auto-refresh study group list every 30s
+  setInterval(()=>{ renderSgList(); const at=document.querySelector('.tp.active'); if(at&&at.id==='tab-labs')rl(); }, 30000);
+})();
+</script>
+</body>
+</html>
